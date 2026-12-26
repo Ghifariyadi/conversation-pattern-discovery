@@ -54,7 +54,7 @@ source .venv/bin/activate
 ### 3. Install Dependencies
 
 ```bash
-python -m pip install -r sensemaking_tools/requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ### 4. Configure the Gemini API
