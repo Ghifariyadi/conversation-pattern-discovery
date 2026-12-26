@@ -174,6 +174,15 @@ class GenaiModel(BaseModel):
     if not isinstance(model_name, str):
       self.client = model_name
       self.model = "fake-model"
+
+    elif os.getenv("USE_VERTEX_AI") == "true":
+      self.client = genai.Client(
+          vertexai=True,
+          project=os.environ["GOOGLE_CLOUD_PROJECT"],
+          location="global"
+      )
+      self.model = model_name
+
     else:
       if not gemini_api_key:
         gemini_api_key = os.getenv("GEMINI_API_KEY")
