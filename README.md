@@ -59,7 +59,17 @@ python -m pip install -r requirements.txt
 
 ### 4. Configure the Gemini API
 
-*Coming soon.*
+Get your API key from [Google AI Studio](https://aistudio.google.com/apikey).
+
+Copy the environment template:
+
+```bash
+cp .env.example .env
+```
+
+Open `.env` and replace the placeholder with your API key.
+
+Never commit your `.env` file to GitHub.
 
 ### 5. Run the Notebook
 
