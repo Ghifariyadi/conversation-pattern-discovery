@@ -59,7 +59,7 @@ python -m pip install -r requirements.txt
 
 ### 4. Configure the Gemini API
 
-Get your API key from [Google AI Studio](https://aistudio.google.com/apikey).
+Get your API key from [Google AI Studio](https://aistudio.google.com/apikey)
 
 Copy the environment template:
 
