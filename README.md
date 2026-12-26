@@ -57,19 +57,52 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-### 4. Configure the Gemini API
+### 4. Configure Gemini Access
 
-Get your API key from [Google AI Studio](https://aistudio.google.com/apikey)
+Choose one of the following authentication methods.
 
-Copy the environment template:
+#### Option A: Gemini API Key
+
+1. Obtain an API key from [Google AI Studio](https://aistudio.google.com/apikey).
+2. Create a `.env` file using the provided template:
 
 ```bash
 cp .env.example .env
 ```
 
-Open `.env` and replace the placeholder with your API key.
+3. Add your API key to the `.env` file:
 
-Never commit your `.env` file to GitHub.
+```env
+GEMINI_API_KEY=your_api_key
+```
+
+#### Option B: Vertex AI
+
+Alternatively, use Vertex AI if you have an active Google Cloud billing account or eligible Google Cloud credits.
+
+Make sure the [Google Cloud CLI](https://cloud.google.com/sdk/docs/install) is installed.
+
+Authenticate your Google account:
+
+```bash
+gcloud auth application-default login
+```
+
+Enable the Vertex AI API:
+
+```bash
+gcloud services enable aiplatform.googleapis.com --project=YOUR_PROJECT_ID
+```
+
+Set the quota project:
+
+```bash
+gcloud auth application-default set-quota-project YOUR_PROJECT_ID
+```
+
+Replace `YOUR_PROJECT_ID` with your Google Cloud project ID.
+
+Note: Vertex AI authentication has been tested successfully. Integration into the Sensemaking workflow is currently in progress.
 
 ### 5. Run the Notebook
 
