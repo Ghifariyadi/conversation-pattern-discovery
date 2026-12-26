@@ -1,0 +1,30 @@
+{
+  "name": "jigsaw-sensemaking-generator",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dev.js",
+  "bin": {
+    "jigsaw-sensemaking-generator": "bin/cli.js"
+  },
+  "scripts": {
+    "predev": "node build.js dev",
+    "dev": "node dev.js",
+    "static": "node build.js static",
+    "inline": "node build.js inline",
+    "build": "node build.js",
+    "github": "node build.js github",
+    "preview": "node build.js preview",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "devDependencies": {
+    "browser-sync": "^3.0.4",
+    "express": "^5.2.1",
+    "mustache": "^4.2.0"
+  },
+  "dependencies": {
+    "papaparse": "^5.5.3"
+  }
+}
