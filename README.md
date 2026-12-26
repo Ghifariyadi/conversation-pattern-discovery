@@ -26,38 +26,41 @@ While working on a text analytics assignment during my graduate studies, I came 
 
 Feel free to explore the methodology, experiment with the workflow, and share any feedback or suggestions for improvement.
 
-Getting Started
+## Getting Started
 
-Prerequisites
+### Prerequisites
 
-Python
+- Python
+- Git
+- Jupyter Notebook
+- Gemini API key
 
-Git
+### 1. Clone the Repository
 
-Jupyter Notebook
-
-Gemini API key
-
-1. Clone the Repository
-
+```bash
 git clone https://github.com/Ghifariyadi/conversation-pattern-discovery.git
 cd conversation-pattern-discovery
+```
 
-2. Set Up the Environment
+### 2. Set Up the Environment
 
 Create and activate a virtual environment.
 
+```bash
 python -m venv .venv
 source .venv/bin/activate
+```
 
-3. Install Dependencies
+### 3. Install Dependencies
 
+```bash
 python -m pip install -r sensemaking_tools/requirements.txt
+```
 
-4. Configure the Gemini API
+### 4. Configure the Gemini API
 
-Coming soon.
+*Coming soon.*
 
-5. Run the Notebook
+### 5. Run the Notebook
 
-Coming soon.
+*Coming soon.*
