@@ -25,3 +25,39 @@ This project does not claim to introduce a novel methodology. It is driven by a 
 While working on a text analytics assignment during my graduate studies, I came across [Google Jigsaw's Sensemaking](https://github.com/Jigsaw-Code/sensemaking-tools) and became interested in adapting its multi-stage analytical approach to product and business use cases.
 
 Feel free to explore the methodology, experiment with the workflow, and share any feedback or suggestions for improvement.
+
+Getting Started
+
+Prerequisites
+
+Python
+
+Git
+
+Jupyter Notebook
+
+Gemini API key
+
+1. Clone the Repository
+
+git clone https://github.com/Ghifariyadi/conversation-pattern-discovery.git
+cd conversation-pattern-discovery
+
+2. Set Up the Environment
+
+Create and activate a virtual environment.
+
+python -m venv .venv
+source .venv/bin/activate
+
+3. Install Dependencies
+
+python -m pip install -r sensemaking_tools/requirements.txt
+
+4. Configure the Gemini API
+
+Coming soon.
+
+5. Run the Notebook
+
+Coming soon.
