@@ -2,3 +2,4 @@
 python-dotenv
 ipykernel
 anywidget
+sentence-transformers
