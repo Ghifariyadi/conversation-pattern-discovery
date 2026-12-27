@@ -18,21 +18,37 @@ The final output is intended for product and business leaders.
 <!-- CUSTOM_CONTEXT -->
 
 ## Business Overview
-Uber operates a two-sided ride-hailing marketplace connecting riders and drivers.
+Uber operates a ride-hailing marketplace connecting riders and
+drivers, and a delivery marketplace (Uber Eats) connecting
+customers, merchants, and delivery partners.
 
 ## Product & Feature Knowledge
 - UberX: Standard private rides.
-- UberXL: Rides for larger groups.
+- UberXL: Rides for larger groups or additional luggage.
+- UberPool: Historical shared-ride offering.
+- UberX Share: Shared rides with passengers traveling similar routes.
 - Uber Reserve: Advance ride reservations.
-- UberPool / Uber Share: Shared rides with other passengers.
+
+Scheduled rides do not necessarily imply Uber Reserve.
+Product names, availability, and policies vary across markets and periods.
 
 ## Business-Specific Knowledge
-- Distinguish rider experiences from driver experiences.
-- Distinguish quoted fares, final charges, cancellation fees, promotional credits, and driver earnings.
-- Consider the trip lifecycle: booking, driver matching, pickup, trip completion, payment, and post-trip support.
-- Product availability, pricing mechanisms, and policies may vary across markets and periods.
+- Distinguish riders, drivers, delivery customers, couriers,
+  merchants, and third parties.
+- Distinguish ride booking, driver matching, pickup, trip
+  completion, delivery fulfillment, payment, and customer support.
+- Distinguish quoted fares, final charges, cancellation fees,
+  promotional credits, refunds, and driver earnings or incentives.
+- Preserve distinctions between reported events, suspected causes,
+  attempted actions, and actual outcomes.
+- Keep praise and criticism attributable to the relevant
+  company, service, or marketplace participant.
 
 ## Analytical Objectives
-Identify recurring pain points, unmet customer needs, positive experiences, and opportunities for product, feature, pricing, and operational improvements.
+Discover recurring pain points, unmet needs, positive experiences,
+and opportunities for product, feature, pricing, and operational
+improvements.
 
-Use business knowledge to interpret customer feedback without imposing predefined topics, inferring unsupported product associations, or introducing claims not grounded in the original conversations.
+Use business knowledge to interpret feedback without imposing
+predefined topics, assuming product associations, or introducing
+unsupported causal explanations.
