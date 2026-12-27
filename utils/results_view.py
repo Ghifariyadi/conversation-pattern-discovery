@@ -21,7 +21,8 @@ def show_results(results, height=560):
     missing = [c for c in COLUMNS if c not in results.columns]
     if missing:
         raise ValueError(f"results is missing these columns: {', '.join(missing)}")
-    rows = results[COLUMNS].astype(object).where(results[COLUMNS].notna(), "").astype(str).values.tolist()
+    columns = COLUMNS + (["sentiment"] if "sentiment" in results.columns else [])  # adds the All / Negative / Positive switch
+    rows = results[columns].astype(object).where(results[columns].notna(), "").astype(str).values.tolist()
     display(HTML(_page(rows, height)))
 
 
@@ -45,12 +46,12 @@ _CSS = """
 .shell:not(.deep) .rv{opacity:0;visibility:hidden;transform:translateX(28px)}
 .shell.deep .ov{opacity:0;visibility:hidden;transform:translateX(-28px)}
 .ov{grid-template:auto minmax(0,1fr)/minmax(0,1.24fr) minmax(0,1fr);gap:20px 36px;padding:32px 40px 20px}
-.ov h2{grid-column:1/-1;margin:0;font-weight:500;font-size:22px;line-height:30px}
+.ov h2{margin:0;font-weight:500;font-size:22px;line-height:30px}
 .rank,.lead{min-width:0;overflow:auto}
 /* Column headings stay small and quiet; the rows are larger and brighter */
 .cap,.s.hd{box-shadow:0 -3px 0 var(--bg)}
 .cap{margin:0;padding:0 12px 8px;font-weight:400;font-size:12.5px;line-height:18px;color:var(--dim);border-bottom:1px solid rgba(241,243,239,.13);background:var(--bg);position:sticky;top:0;z-index:1}
-.rank .cap,.rank button{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:14px;width:100%}.rank .cap{margin-bottom:6px}.rank .cap span+span,.rank b{text-align:right}
+.rank .cap,.rank button{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:14px;width:100%}.rank .cap{grid-template-columns:minmax(0,1fr) auto;margin-bottom:6px}.rank .cap span+span,.rank b{text-align:right}
 .rank button{padding:8px 12px;border-radius:8px;font-size:16.5px;line-height:24px;color:#cdd2ce;transition:background .25s,color .25s}
 .rank b{font-weight:400;color:var(--mut)}.rank button:hover{background:rgba(241,243,239,.04)}
 .rank button.on{background:rgba(241,243,239,.085);color:#fff}.rank button.on b{font-weight:500;color:var(--accent)}
@@ -60,10 +61,14 @@ _CSS = """
 .lead .full{font-size:16.5px;line-height:27px;max-width:none}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:22px}.acts button{color:var(--mut);transition:color .2s,background .2s}.acts button:hover{color:#fff}
 .acts .go{height:34px;padding:0 15px;border-radius:17px;background:var(--ink);color:#0a0d0b;font-weight:500}.acts .go:hover{background:#fff;color:#0a0d0b}
+.seg{position:relative;display:inline-flex;height:34px;padding:3px;border-radius:17px;background:rgba(241,243,239,.07);white-space:nowrap}
+.seg button{position:relative;z-index:1;padding:0 13px;border-radius:14px;font-size:14px;line-height:28px;color:var(--mut);transition:color .25s}.seg button:hover,.seg button[aria-pressed=true]{color:#fff}
+.seg em{margin-left:6px;color:var(--dim);font-variant-numeric:tabular-nums}.seg s{position:absolute;left:0;top:3px;height:28px;border-radius:14px;background:rgba(241,243,239,.14);transition:transform .45s var(--ease),width .45s var(--ease)}
+.head{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;min-height:34px}
 .back{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 10px;border-radius:17px;background:rgba(241,243,239,.07);font-size:14px;line-height:20px;color:var(--ink);white-space:nowrap;transition:background .2s}
 .back:hover{background:rgba(241,243,239,.15)}.back svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}.back:hover svg{transform:translateX(-3px)}
 .side .cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;margin:0 8px 6px;z-index:2}
-.ov.narrow{grid-template:none/1fr;overflow:auto}.ov.narrow{gap:20px;padding:24px 20px}.ov.narrow .lead,.ov.narrow .rank{overflow:visible}
+.ov.narrow{grid-template:none/1fr;grid-auto-rows:max-content;overflow:auto}.ov.narrow{gap:20px;padding:24px 20px}.ov.narrow .lead,.ov.narrow .rank{overflow:visible}
 button,input{font:inherit;color:inherit;word-spacing:inherit}
 button{background:none;border:0;padding:0;text-align:left;cursor:pointer}
 :focus-visible{outline:1px solid var(--accent);outline-offset:-1px;border-radius:4px}
@@ -71,7 +76,7 @@ button{background:none;border:0;padding:0;text-align:left;cursor:pointer}
 .title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .clear{margin-left:auto;color:var(--accent);opacity:0;visibility:hidden;transform:translateX(6px);transition:opacity .25s,transform .35s var(--ease),visibility .25s;white-space:nowrap}
 .clear.on{opacity:1;visibility:visible;transform:none}
-input{width:230px;height:34px;padding:0 11px;background:#0e110f;border:1px solid var(--line);border-radius:6px;transition:border-color .25s,width .45s var(--ease)}
+input{flex:0 1 auto;min-width:90px;width:230px;height:34px;padding:0 11px;background:#0e110f;border:1px solid var(--line);border-radius:6px;transition:border-color .25s,width .45s var(--ease)}
 input:focus{outline:0;border-color:rgba(61,220,151,.55);width:280px}input::placeholder{color:var(--dim)}
 .side{position:relative;overflow:auto;padding:0 0 8px}
 .pill{position:absolute;left:8px;right:8px;top:0;border-radius:8px;background:rgba(241,243,239,.085);pointer-events:none}
@@ -114,11 +119,12 @@ const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls)
 });
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, EASE = 'cubic-bezier(.22,1,.36,1)', STEP = 60;
 const move = (n, frames, o) => (calm ? null : n.animate(frames, { duration: 420, easing: EASE, fill: 'backwards', ...o }));
-const ROWS = D.rows.map(([id, review, topic, opinion, quote]) => ({ id, review, topic: topic || 'No topic', opinion: opinion || 'No opinion', quote, hay: (review + ' ' + topic + ' ' + opinion).toLowerCase() }));
+const ROWS = D.rows.map(([id, review, topic, opinion, quote, mood = '']) => ({ id, review, mood: mood.trim(), topic: topic || 'No topic', opinion: opinion || 'No opinion', quote, hay: (review + ' ' + topic + ' ' + opinion).toLowerCase() }));
 // "Uber Pricing", "Uber Billing", ...: a first word shared by every topic says nothing. Hide it, on screen only.
 const CATCH = /^(Other|No topic|No opinion)$/, NAMES = [...new Set(ROWS.map(r => r.topic))].filter(t => !CATCH.test(t)), HEAD = NAMES.length > 1 && NAMES.every(t => t.split(' ').length > 1 && t.split(' ')[0] === NAMES[0].split(' ')[0]) ? NAMES[0].split(' ')[0].length + 1 : 0;
 const label = t => (HEAD && !CATCH.test(t) ? t.slice(HEAD) : t);
-const S = { topic: '', opinion: '', text: '' }, fmt = n => Math.round(n).toLocaleString('en-US');
+const S = { topic: '', opinion: '', text: '', mood: '' }, fmt = n => Math.round(n).toLocaleString('en-US');
+const seen = () => (S.mood ? ROWS.filter(r => r.mood === S.mood) : ROWS), kind = () => (S.mood ? S.mood.toLowerCase() + ' ' : '');
 const people = rows => new Set(rows.map(r => r.id)).size;
 // Largest first by unique reviews. The catch-all group always goes last.
 const groups = (rows, k) => {
@@ -139,6 +145,20 @@ const app = el('div', 'rv'), top = el('div', 'top'), title = el('div', 'title'),
 find.type = 'search'; find.placeholder = 'Search reviews'; find.setAttribute('aria-label', 'Search reviews'); title.setAttribute('aria-live', 'polite');
 info.append(nR, ' reviews, ', nQ, ' quotes'); title.append(name, info); top.append(title, clear, find); const sideHead = el('p', 'cap'); sideHead.append(el('span', '', 'Topic'), el('span', '', 'Reviews')); side.append(pill, sideHead); app.append(top, side, main);
 const shell = el('div', 'shell'), ov = el('div', 'ov'), back = backTo('Back to overview'); top.prepend(back); shell.append(ov, app); root.append(shell);
+const MOODS = ['Negative', 'Positive'].filter(m => ROWS.some(r => r.mood === m)), segs = [];
+const syncSegs = () => segs.forEach(f => f());
+const segment = () => {
+  const box = el('div', 'seg'), thumb = el('s'), all = ['', ...MOODS].map(m => { const b = el('button', '', m || 'All'); b.append(el('em', '', fmt(people(m ? ROWS.filter(r => r.mood === m) : ROWS)))); b.onclick = () => setMood(m); return [m, b]; });
+  box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Sentiment'); box.title = 'Neutral and mixed reviews are only counted in All.'; box.append(thumb, ...all.map(x => x[1]));
+  segs.push(() => all.forEach(([m, b]) => { const on = m === S.mood; b.setAttribute('aria-pressed', on); if (on && b.offsetWidth) { thumb.style.width = b.offsetWidth + 'px'; thumb.style.transform = `translateX(${b.offsetLeft}px)`; } })); return box;
+};
+let redraw = () => {};
+const setMood = m => {
+  if (m === S.mood) return; S.mood = m;
+  if (S.opinion && !seen().some(r => r.topic === S.topic && r.opinion === S.opinion)) S.opinion = '';
+  syncSegs(); redraw(); go();
+};
+if (MOODS.length) back.after(segment());
 back.onclick = () => { shell.classList.remove('deep'); };
 
 // Topics stay in the page and are updated in place, so they can slide, grow and open.
@@ -217,8 +237,8 @@ const story = (r, near = 0) => {
 const row = r => {
   const x = el('div', 'r'), box = el('div'), more = el('i', '', 'Show full review'); let p = story(r, 250), full = false, run = null;
   if (S.text && p.cut && !p.textContent.toLowerCase().includes(S.text) && r.review.toLowerCase().includes(S.text)) p = story(r); // keep the searched word in view
-  const kind = [S.topic ? '' : label(r.topic), S.opinion ? '' : r.opinion].filter(Boolean); kind.forEach(k => x.append(el('small', '', k)));
-  box.append(p); x.append(box); x._size = p.textContent.length + 90 + kind.length * 60; if (!p.cut) return x;
+  const tags = [S.topic ? '' : label(r.topic), S.opinion ? '' : r.opinion].filter(Boolean); tags.forEach(k => x.append(el('small', '', k)));
+  box.append(p); x.append(box); x._size = p.textContent.length + 90 + tags.length * 60; if (!p.cut) return x;
   x.append(more); x.classList.add('cut'); x.tabIndex = 0; x.setAttribute('role', 'button'); x.setAttribute('aria-expanded', 'false');
   const flip = () => {
     const h0 = x.offsetHeight; full = !full; if (run) run.cancel(); p = story(r, full ? 0 : 250); box.replaceChildren(p); more.textContent = full ? 'Show less' : 'Show full review'; x.setAttribute('aria-expanded', full);
@@ -243,16 +263,16 @@ const swap = () => {
   main.scrollTop = 0; shown = 0; main.replaceChildren(); listing = !!(S.topic && !S.opinion && !S.whole && !S.text && rows.length);
   if (!rows.length) { const n = el('div', 'none', 'No reviews match these filters. Clear a filter or search for another word.'); main.append(n); move(n, [{ opacity: 0 }, { opacity: 1 }]); return; }
   if (listing) { const list = subs(rows, read); main.append(...list); list.forEach(enter); return; }
-  const n = people(rows), many = `${fmt(n)} customer review${n === 1 ? '' : 's'}`, c = el('div', 'crumb');
+  const n = people(rows), many = `${fmt(n)} ${kind()}customer review${n === 1 ? '' : 's'}`, c = el('div', 'crumb');
   if (S.topic && !S.text) {
     const bar = el('div', 'bar'), up = backTo('Back to subtopics'); up.onclick = () => { S.opinion = ''; S.whole = false; go(); }; bar.append(up); main.append(bar);
-    c.append(el('h2', '', S.opinion || label(S.topic)), el('p', '', S.opinion ? `${many}, ${fmt(n / people(ROWS.filter(r => r.topic === S.topic)) * 100)}% of ${label(S.topic)}` : many));
+    c.append(el('h2', '', S.opinion || label(S.topic)), el('p', '', S.opinion ? `${many}, ${fmt(n / people(seen().filter(r => r.topic === S.topic)) * 100)}% of ${label(S.topic)}` : many));
   } else c.append(el('h2', '', S.text ? `${many} with \u201c${S.text}\u201d` : many));
   main.append(c); enter(c, 0); lay();
   more().slice(0, 14).forEach(enter);
 };
 const go = () => {
-  const hit = ROWS.filter(r => !S.text || r.hay.includes(S.text)), id = ++turn; S.hit = hit;
+  const hit = seen().filter(r => !S.text || r.hay.includes(S.text)), id = ++turn; S.hit = hit;
   rows = hit.filter(r => (!S.topic || r.topic === S.topic) && (!S.opinion || r.opinion === S.opinion));
   const t = S.opinion || label(S.topic) || 'All topics'; if (name.textContent !== t) { name.textContent = name.title = t; move(name, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }]); }
   count(nR, people(rows)); count(nQ, rows.length); clear.classList.toggle('on', !!(S.topic || S.opinion || S.text)); drawSide(hit);
@@ -278,33 +298,46 @@ let quiet = 0;
 main.addEventListener('scroll', () => { main.classList.add('moving'); clearTimeout(quiet); quiet = setTimeout(() => main.classList.remove('moving'), 120); }, { passive: true });
 main.onscroll = () => { if (!listing && shown < rows.length && main.scrollTop + main.clientHeight > main.scrollHeight - 500) more(); };
 // Overview: every topic, largest first. Select one to read a review about it.
-const all = people(ROWS), tops = groups(ROWS, 'topic').filter(t => !CATCH.test(t[0])), pct = n => (n / all) * 100;
+let all = 0, tops = []; const pct = n => (n / all) * 100, tally = () => { all = people(seen()); tops = groups(seen(), 'topic').filter(t => !CATCH.test(t[0])); };
+tally();
 if (tops.length) {
   const lead = el('div', 'lead'), rank = el('div', 'rank'), head = el('p', 'cap'); head.append(el('span', '', 'Topic'), el('span', '', '% of reviews')); head.title = 'A review can mention several topics, so the shares add up to more than 100%.';
-  lead.setAttribute('aria-live', 'polite'); rank.append(head); ov.append(el('h2', '', 'What customers talk about'), rank, lead); let now = -1, card = null;
+  lead.setAttribute('aria-live', 'polite'); rank.append(head); const hd = el('div', 'head'), h2 = el('h2'); hd.append(h2); if (MOODS.length) hd.append(segment()); ov.append(hd, rank, lead); let now = '', card = null;
   // A review from the topic's largest subtopic whose quote is exact and sits in enough context.
   const example = t => {
-    const list = ROWS.filter(r => r.topic === t && r.quote), o = groups(list, 'opinion')[0][0];
+    const list = seen().filter(r => r.topic === t && r.quote); if (!list.length) return; const o = groups(list, 'opinion')[0][0];
     const cost = r => { const at = spots(r.review, r.quote), q = at.reduce((n, x) => n + x[1] - x[0], 0); return (r.opinion === o ? 0 : 60) + (at.length ? 0 : 500) + (at.edited ? 80 : 0) + (at.length > 2 ? 40 : 0) + Math.abs(q - 130) / 3 + Math.abs(r.review.length - 330) / 8 + (q / r.review.length > 0.8 ? 40 : 0); };
     return list.sort((a, b) => cost(a) - cost(b))[0];
   };
-  const show = i => {
-    if (i === now) return; now = i; const [t, n] = tops[i], old = card, r = example(t), parts = [el('h3', '', label(t)), el('p', 'of', `${fmt(n)} of ${fmt(all)} reviews mention this.${r ? ' Here is one.' : ''}`)], acts = el('div', 'acts'), next = el('button', 'go', 'See subtopics'); acts.append(next);
+  const show = t => {
+    if (S.mood + t === now) return; now = S.mood + t; const n = tops.find(x => x[0] === t)[1], old = card, r = example(t), parts = [el('h3', '', label(t)), el('p', 'of', `${fmt(n)} of ${fmt(all)} ${kind()}reviews mention${n === 1 ? 's' : ''} this.${r ? (n === 1 ? ' Here it is.' : ' Here is one.') : ''}`)], acts = el('div', 'acts'), next = el('button', 'go', 'See subtopics'); acts.append(next);
     if (r) {
       const box = el('div'); let p = story(r, 430); box.append(p); parts.push(box);
       if (p.cut) { const more = el('button', '', 'Show full review'); let full = false; more.onclick = () => { full = !full; p = story(r, full ? 0 : 430); box.replaceChildren(p); more.textContent = full ? 'Show less' : 'Show full review'; move(p, [{ opacity: 0.25 }, { opacity: 1 }], { duration: 380 }); }; acts.append(more); }
     }
     next.onclick = () => dive(t); parts.push(acts);
     card = el('div'); card.append(...parts); lead.append(card); lead.scrollTop = 0;
-    lines.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', k === i); });
+    lines.forEach((x, k) => { x.b.classList.toggle('on', k === t); x.b.setAttribute('aria-pressed', k === t); }); picked = t;
     if (old) { const out = move(old, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-6px)' }], { duration: 170, easing: 'ease-in', fill: 'both' }); old.inert = true; if (out) out.onfinish = () => old.remove(); else old.remove(); }
     parts.forEach((x, k) => move(x, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { delay: (old ? 130 : 0) + Math.min(k, 10) * 32, duration: 520 }));
   };
-  const dive = t => { S.topic = t; S.opinion = ''; S.whole = false; S.text = find.value = ''; go(); shell.classList.add('deep'); followPill(); };
-  const lines = tops.map(([t, n], i) => { const b = el('button'), v = el('b'), num = el('span'); v.append(num, '%'); b.append(el('span', '', label(t)), v); count(num, pct(n)); b.onclick = () => show(i); return b; });
-  rank.append(...lines); show(0);
+  const dive = t => { S.topic = t; S.opinion = ''; S.whole = false; S.text = find.value = ''; go(); shell.classList.add('deep'); followPill(); syncSegs(); };
+  // Rows stay in the page: they slide to their new place while their numbers travel.
+  const lines = new Map(); let picked = '';
+  redraw = () => {
+    tally(); h2.textContent = { '': 'What customers talk about', Negative: 'What customers complain about', Positive: 'What customers like' }[S.mood]; head.lastChild.textContent = `% of ${kind()}reviews`;
+    const was = new Map(); lines.forEach((x, t) => x.b.isConnected && was.set(t, x.b.offsetTop));
+    lines.forEach((x, t) => { if (!tops.some(y => y[0] === t)) x.b.remove(); });
+    tops.forEach(([t, n]) => {
+      let x = lines.get(t); if (!x) { x = { b: el('button'), num: el('span') }; const v = el('b'); v.append(x.num, '%'); x.b.append(el('span', '', label(t)), v); x.b.onclick = () => show(t); lines.set(t, x); }
+      rank.append(x.b); count(x.num, pct(n));
+    });
+    lines.forEach((x, t) => { if (!x.b.isConnected || !was.size) return; const d = was.has(t) ? was.get(t) - x.b.offsetTop : 0; if (!was.has(t)) move(x.b, [{ opacity: 0 }, { opacity: 1 }], { duration: 420 }); else if (Math.abs(d) > 1) move(x.b, [{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 560 }); });
+    show(tops.some(x => x[0] === picked) && S.mood !== undefined && picked ? picked : tops[0][0]);
+  };
+  redraw();
 } else shell.classList.add('deep');
 [ov, ...ov.querySelectorAll('.lead,.rank')].forEach(n => n.addEventListener('wheel', e => { if (e.deltaY < 0 ? n.scrollTop > 0 : n.scrollTop + n.clientHeight < n.scrollHeight - 1) e.stopPropagation(); }, { passive: true }));
-new ResizeObserver(e => { ov.classList.toggle('narrow', e[0].contentRect.width < 720); app.classList.toggle('narrow', e[0].contentRect.width < 720); if (cols.length && !listing && main.clientWidth && cols.length !== wide()) swap(); if (items.size) followPill(); }).observe(host);
+new ResizeObserver(e => { ov.classList.toggle('narrow', e[0].contentRect.width < 720); app.classList.toggle('narrow', e[0].contentRect.width < 720); if (cols.length && !listing && main.clientWidth && cols.length !== wide()) swap(); if (items.size) followPill(); syncSegs(); }).observe(host);
 go();
 """
