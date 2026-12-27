@@ -1,3 +1,4 @@
 -r sensemaking_tools/requirements.txt
 python-dotenv
 ipykernel
+anywidget

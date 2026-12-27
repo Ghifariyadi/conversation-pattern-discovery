@@ -106,4 +106,9 @@ Note: Vertex AI authentication has been tested successfully. Integration into th
 
 ### 5. Run the Notebook
 
-*Coming soon.*
+1. Open `notebooks/conversation_analysis.ipynb` in VS Code.
+2. Select the `.venv` environment as the notebook kernel.
+3. Set `MODEL_NAME` in the first code cell, and describe your business in the `BUSINESS_CONTEXT` cell.
+4. Select **Run All**.
+
+A live progress view appears below the *Run Sensemaking* cell. When the run finishes, it lists the main topics and opinions. The full results are saved in `outputs/`.

@@ -18,12 +18,21 @@ The final output is intended for product and business leaders.
 <!-- CUSTOM_CONTEXT -->
 
 ## Business Overview
-Uber operates a ride-hailing marketplace connecting riders and drivers.
+Uber operates a two-sided ride-hailing marketplace connecting riders and drivers.
 
-## Product Knowledge
-- UberX
-- UberXL
-- Uber Reserve
+## Product & Feature Knowledge
+- UberX: Standard private rides.
+- UberXL: Rides for larger groups.
+- Uber Reserve: Advance ride reservations.
+- UberPool / Uber Share: Shared rides with other passengers.
+
+## Business-Specific Knowledge
+- Distinguish rider experiences from driver experiences.
+- Distinguish quoted fares, final charges, cancellation fees, promotional credits, and driver earnings.
+- Consider the trip lifecycle: booking, driver matching, pickup, trip completion, payment, and post-trip support.
+- Product availability, pricing mechanisms, and policies may vary across markets and periods.
 
 ## Analytical Objectives
-Identify opportunities for product and operational improvements.
+Identify recurring pain points, unmet customer needs, positive experiences, and opportunities for product, feature, pricing, and operational improvements.
+
+Use business knowledge to interpret customer feedback without imposing predefined topics, inferring unsupported product associations, or introducing claims not grounded in the original conversations.
