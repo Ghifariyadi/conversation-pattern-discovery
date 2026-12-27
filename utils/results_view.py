@@ -44,43 +44,35 @@ _CSS = """
 .rv{grid-template:auto minmax(0,1fr)/300px minmax(0,1fr)}
 .shell:not(.deep) .rv{opacity:0;visibility:hidden;transform:translateX(28px)}
 .shell.deep .ov{opacity:0;visibility:hidden;transform:translateX(-28px)}
-.ov{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
-.lead{padding:32px 36px;overflow:auto;display:flex;flex-direction:column;align-items:flex-start}
-.lead p{margin:0;color:var(--mut)}
-.lead .pc{font-weight:500;font-size:76px;line-height:80px;letter-spacing:-.03em;margin-left:-3px}
-.lead .pc i{font-style:normal}.lead .pc s{text-decoration:none;font-size:34px;color:var(--accent);margin-left:3px;letter-spacing:0}
-.lead h3{margin:10px 0 2px;font-weight:500;font-size:21px;line-height:28px;text-wrap:balance}
-.lead blockquote{margin:24px 0 0;font-size:17px;line-height:26px;max-width:46ch;text-wrap:pretty}
-.lead .say{margin-top:14px;max-width:52ch}
-.lead button{margin-top:auto;padding:20px 0 0;color:var(--accent)}
-.rank{padding:22px 0 16px;overflow:auto;border-left:1px solid var(--line);display:flex;flex-direction:column}
-.rank p{margin:0;padding:0 28px 8px;font-size:12.5px;line-height:17px;color:var(--dim)}.rank p:last-child{margin-top:auto;padding:14px 28px 0}
-.rank button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 16px;width:100%;padding:8px 28px 10px;color:var(--mut);transition:color .2s}
-.rank button:hover,.rank button.on{color:var(--ink)}.rank button.on b{color:var(--accent)}
-.rank u{grid-column:1/-1;height:3px;border-radius:2px;background:rgba(241,243,239,.18);transform-origin:0 50%;transition:background .3s}
-.rank .on u{background:linear-gradient(90deg,#1c9c6c,var(--accent))}
+.ov{grid-template:auto minmax(0,1fr)/minmax(0,1.08fr) minmax(0,1fr);gap:20px 48px;padding:32px 40px 20px}
+.ov h2{grid-column:1/-1;margin:0;font-weight:500;font-size:20px;line-height:28px}
+.rank,.lead{min-width:0;overflow:auto}
+.cap{margin:0;font-size:14px;line-height:20px;color:var(--mut)}.rank .cap{margin-bottom:8px}
+.rank button{display:grid;grid-template-columns:36px minmax(0,1fr);gap:18px;width:100%;padding:6px 0;font-size:17px;line-height:24px;color:var(--dim);transition:color .3s}
+.rank b{text-align:right}.rank button:hover{color:#c9cec9}.rank button.on{color:var(--ink)}.rank button.on b{color:var(--accent)}
+.lead{display:grid;align-content:start}.lead>div{grid-area:1/1}
+.lead blockquote{margin:0;font-size:25px;line-height:35px;letter-spacing:-.008em;text-indent:-.42em;padding-left:.42em;text-wrap:pretty}
+.lead .cap{padding-left:10px;margin-bottom:13px}.lead .cap+p{margin-top:-9px}.lead blockquote+.cap{margin-top:28px}
+.lead p:not(.cap){margin:0 0 24px;padding-left:10px;font-size:15px;line-height:23px;color:var(--ink);text-wrap:pretty}
+.lead button{margin-left:10px;color:var(--accent)}
 .back{color:var(--mut);white-space:nowrap;transition:color .2s}.back:hover{color:var(--ink)}
-.ov.narrow{grid-template-columns:1fr;overflow:auto}.ov.narrow .lead,.ov.narrow .rank{overflow:visible;border:0}
+.ov.narrow{grid-template:none/1fr;overflow:auto}.ov.narrow{gap:20px;padding:24px 20px}.ov.narrow .lead,.ov.narrow .rank{overflow:visible}
 button,input{font:inherit;color:inherit;word-spacing:inherit}
 button{background:none;border:0;padding:0;text-align:left;cursor:pointer}
 :focus-visible{outline:1px solid var(--accent);outline-offset:-1px;border-radius:4px}
-.top{grid-column:1/-1;display:flex;gap:20px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
-.title{flex:1;min-width:0}
-.title strong{display:block;font-weight:500;font-size:16px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.title span{color:var(--mut)}.title i{font-style:normal;font-variant-numeric:tabular-nums}
-.clear{color:var(--accent);opacity:0;visibility:hidden;transform:translateX(6px);transition:opacity .25s,transform .35s var(--ease),visibility .25s;white-space:nowrap}
+.top{grid-column:1/-1;display:flex;gap:20px;align-items:center;padding:16px 20px 8px}
+.title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.clear{margin-left:auto;color:var(--accent);opacity:0;visibility:hidden;transform:translateX(6px);transition:opacity .25s,transform .35s var(--ease),visibility .25s;white-space:nowrap}
 .clear.on{opacity:1;visibility:visible;transform:none}
 input{width:230px;height:34px;padding:0 11px;background:#0e110f;border:1px solid var(--line);border-radius:6px;transition:border-color .25s,width .45s var(--ease)}
 input:focus{outline:0;border-color:rgba(61,220,151,.55);width:280px}input::placeholder{color:var(--dim)}
-.side{position:relative;overflow:auto;padding:8px 0;border-right:1px solid var(--line)}
+.side{position:relative;overflow:auto;padding:8px 0}
 .pill{position:absolute;left:8px;right:8px;top:0;border-radius:6px;background:rgba(61,220,151,.085);pointer-events:none}
 .t{position:relative}
 .t>button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;width:100%;padding:9px 20px 10px;color:var(--mut);transition:color .25s}
 .t>button:hover,.t.on>button{color:var(--ink)}
 .t.on>button b{color:var(--accent)}
 b{font-weight:500;font-variant-numeric:tabular-nums;transition:color .25s}
-.t u{grid-column:1/-1;height:2px;border-radius:1px;background:rgba(241,243,239,.16);transform-origin:0 50%;transition:transform .6s var(--ease),background .3s}
-.t.on u{background:linear-gradient(90deg,#1c9c6c,var(--accent))}
 .sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
 .t.on.more .sub{grid-template-rows:1fr}
 .ask{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}.t.on .ask.has{grid-template-rows:1fr}
@@ -102,13 +94,12 @@ b{font-weight:500;font-variant-numeric:tabular-nums;transition:color .25s}
 mark{color:var(--ink);background:linear-gradient(90deg,#1c9c6c,var(--accent)) 0 100%/0 1.5px no-repeat;padding-bottom:2px;transition:background-size .8s var(--ease) .12s}
 .lit mark{background-size:100% 1.5px}
 em{font-style:normal;color:var(--accent)}
-.heads{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;padding:10px 24px 9px;background:var(--bg);border-bottom:1px solid var(--line);font-size:12.5px;line-height:17px;color:var(--dim)}
+.heads{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;padding:10px 24px 9px;background:var(--bg);font-size:13px;line-height:17px;color:var(--dim)}
 .narrow .heads{grid-template-columns:1fr}.narrow .heads span+span{display:none}
-.note{display:block;margin-top:8px;font-size:12.5px;color:var(--dim)}
 .none{padding:32px 24px;color:var(--mut)}
 .narrow{grid-template:auto 190px minmax(0,1fr)/minmax(0,1fr)}
-.narrow .top{flex-wrap:wrap}.narrow .title{flex-basis:100%}.narrow input,.narrow input:focus{flex:1;width:auto}
-.narrow .side{border-right:0;border-bottom:1px solid var(--line)}.narrow .r{grid-template-columns:1fr;gap:6px}
+.narrow .top{flex-wrap:wrap}.narrow input,.narrow input:focus{flex:1;width:auto}
+.narrow .r{grid-template-columns:1fr;gap:6px}
 @media (prefers-reduced-motion:reduce){*,*::before{transition:none!important}}
 """
 
@@ -151,11 +142,11 @@ back.onclick = () => { shell.classList.remove('deep'); };
 const items = new Map();
 const topicItem = t => {
   let it = items.get(t); if (it) return it;
-  const box = el('div', 't'), b = el('button'), n = el('b'), bar = el('u'), sub = el('div', 'sub'), list = el('div'), ask = el('div', 'ask'), say = el('button');
-  b.append(el('span', '', t ? label(t) : 'All topics'), n, bar); sub.append(list); ask.append(say); box.append(b, ask, sub);
+  const box = el('div', 't'), b = el('button'), n = el('b'), sub = el('div', 'sub'), list = el('div'), ask = el('div', 'ask'), say = el('button');
+  b.append(el('span', '', t ? label(t) : 'All topics'), n); sub.append(list); ask.append(say); box.append(b, ask, sub);
   say.onclick = () => { S.more = !S.more; if (!S.more && S.opinion) { S.opinion = ''; go(); } else drawSide(S.hit); };
   b.onclick = () => { S.topic = S.topic === t ? '' : t; S.opinion = ''; S.more = false; go(); };
-  items.set(t, (it = { box, b, n, bar, list, ask, say, ops: new Map() })); return it;
+  items.set(t, (it = { box, b, n, list, ask, say, ops: new Map() })); return it;
 };
 let chase = 0;
 const followPill = () => {
@@ -168,16 +159,16 @@ const followPill = () => {
   requestAnimationFrame(tick);
 };
 const drawSide = hit => {
-  const list = [['', people(hit)], ...groups(hit, 'topic')], max = Math.max(1, ...list.slice(1).map(x => x[1])), was = new Map();
+  const list = [['', people(hit)], ...groups(hit, 'topic')], was = new Map();
   for (const t of items.keys()) if (!list.some(x => x[0] === t)) list.push([t, 0]);
   items.forEach((it, t) => was.set(t, it.box.offsetTop));
   list.forEach(([t, n], i) => {
     const it = topicItem(t), on = t === S.topic; if (side.children[i + 1] !== it.box) side.insertBefore(it.box, side.children[i + 1] || null);
-    it.box.classList.toggle('on', on); it.box.classList.toggle('more', on && !!S.more); it.b.setAttribute('aria-pressed', on); it.box.style.opacity = n ? 1 : 0.4; count(it.n, n); it.bar.style.transform = `scaleX(${t ? n / max : n ? 1 : 0})`;
+    it.box.classList.toggle('on', on); it.box.classList.toggle('more', on && !!S.more); it.b.setAttribute('aria-pressed', on); it.box.style.opacity = n ? 1 : 0.4; count(it.n, n);
     if (!t) return; it.b.setAttribute('aria-expanded', on); if (!on) return;
     const ops = groups(hit.filter(r => r.topic === t), 'opinion'); for (const o of it.ops.keys()) if (!ops.some(x => x[0] === o)) ops.push([o, 0]);
     const k = ops.filter(o => o[1]).length; it.ask.classList.toggle('has', k > 0); it.say.setAttribute('aria-expanded', !!S.more);
-    it.say.textContent = S.more ? 'Hide opinions' : k === 1 ? 'Show 1 opinion' : `Show ${k} opinions`;
+    it.say.textContent = S.more ? 'Hide opinions' : 'Show opinions';
     ops.forEach(([o, n], j) => {
       let x = it.ops.get(o); if (!x) { x = { b: el('button'), n: el('b') }; x.b.append(el('span', '', o), x.n); x.b.onclick = () => { S.opinion = S.opinion === o ? '' : o; go(); }; it.ops.set(o, x); }
       x.b.style.setProperty('--i', Math.min(j, 10)); x.b.setAttribute('aria-pressed', S.opinion === o); x.b.style.display = n || S.opinion === o ? '' : 'none'; count(x.n, n); if (it.list.children[j] !== x.b) it.list.insertBefore(x.b, it.list.children[j] || null);
@@ -219,7 +210,7 @@ const row = r => {
     if (on) {
       const p = el('div', 'full'), at = r.quote ? spots(r.review, r.quote) : []; let i = 0;
       at.forEach(([x0, x1]) => { paint(p, r.review.slice(i, x0)); p.append(paint(el('mark'), r.review.slice(x0, x1))); i = x1; }); paint(p, r.review.slice(i));
-      if (at.edited) p.append(el('small', 'note', 'Gemini changed some of the wording in this quote.'));
+      if (at.edited) p.title = 'Gemini shortened or reworded this quote. This is the original review.';
       a.replaceChildren(p); move(p, [{ opacity: 0.25 }, { opacity: 1 }], { duration: 380 }); requestAnimationFrame(() => requestAnimationFrame(() => p.classList.add('lit')));
     } else a.replaceChildren(q);
     run = move(x, [{ height: h0 + 'px' }, { height: x.offsetHeight + 'px' }], { duration: 460 });
@@ -234,7 +225,7 @@ const more = () => { const next = rows.slice(shown, shown + STEP).map(row); show
 const swap = () => {
   main.scrollTop = 0; shown = 0; main.replaceChildren();
   if (!rows.length) { const n = el('div', 'none', 'No reviews match these filters. Clear a filter or search for another word.'); main.append(n); move(n, [{ opacity: 0 }, { opacity: 1 }]); return; }
-  const h = el('div', 'heads'); h.append(el('span', '', 'Customer quote'), el('span', '', S.topic ? 'Opinion (summarized by Gemini)' : 'Topic and opinion (by Gemini)')); main.append(h);
+  const h = el('div', 'heads'); h.append(el('span', '', 'Customer quote'), el('span', '', S.topic ? 'Opinion' : 'Topic and opinion')); h.lastChild.title = 'Written by Gemini from the customer quotes'; main.append(h);
   more().slice(0, 14).forEach((n, i) => move(n, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { delay: i * 24, duration: 480 }));
 };
 const go = () => {
@@ -263,21 +254,25 @@ clear.onclick = () => { S.more = false; S.topic = S.opinion = S.text = find.valu
 let quiet = 0;
 main.addEventListener('scroll', () => { main.classList.add('moving'); clearTimeout(quiet); quiet = setTimeout(() => main.classList.remove('moving'), 120); }, { passive: true });
 main.onscroll = () => { if (shown < rows.length && main.scrollTop + main.clientHeight > main.scrollHeight - 500) more(); };
-// Overview: the largest topic first, with one real quote as its voice. Other topics take its place on hover or focus.
+// Overview: every topic, largest first. Select one to hear a customer in their own words.
 const all = people(ROWS), tops = groups(ROWS, 'topic').filter(t => !CATCH.test(t[0])), pct = n => (n / all) * 100;
 if (tops.length) {
-  const lead = el('div', 'lead'), pc = el('div', 'pc'), pn = el('i'), h = el('h3'), of = el('p'), bq = el('blockquote'), say = el('p', 'say'), open = el('button'), rank = el('div', 'rank');
-  pc.append(pn, el('s', '', '%')); lead.append(pc, h, of, bq, say, open); rank.append(el('p', '', 'Share of reviews that mention each topic')); ov.append(lead, rank); let now = -1;
+  const lead = el('div', 'lead'), rank = el('div', 'rank'), head = el('p', 'cap', 'Share of reviews that mention each topic'); head.title = 'A review can mention several topics, so the shares add up to more than 100%.';
+  lead.setAttribute('aria-live', 'polite'); rank.append(head); ov.append(el('h2', '', `Topics in ${fmt(all)} customer reviews`), rank, lead); let now = -1, card = null;
   const example = (t, o) => { const c = ROWS.filter(r => r.topic === t && r.quote), n = r => (r.opinion === o ? 0 : 100) + (r.review.includes(r.quote) ? 0 : 40) + Math.abs(r.quote.length - 110) / 4 + (/^[A-Z]/.test(r.quote) ? 0 : 15); return c.sort((a, b) => n(a) - n(b))[0]; };
   const show = i => {
-    if (i === now) return; now = i; const [t, n] = tops[i], op = groups(ROWS.filter(r => r.topic === t), 'opinion')[0], ex = example(t, op[0]);
-    count(pn, pct(n)); h.textContent = label(t); of.textContent = `${i ? '' : 'The largest topic. '}${fmt(n)} of ${fmt(all)} reviews`; bq.textContent = ex ? `\u201c${ex.quote.length > 220 ? ex.quote.slice(0, 220).replace(/\s+\S*$/, '') + '\u2026' : ex.quote}\u201d` : ''; say.textContent = CATCH.test(op[0]) ? '' : `Most common opinion: ${op[0]}`;
-    open.textContent = `Read all ${fmt(n)} reviews`; open.onclick = () => dive(t); lines.forEach((b, k) => { b.classList.toggle('on', k === i); });
-    [h, of, bq, say].forEach((x, k) => move(x, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { delay: k * 45, duration: 460 }));
+    if (i === now) return; now = i; const [t] = tops[i], op = groups(ROWS.filter(r => r.topic === t), 'opinion')[0], ex = example(t, op[0]), old = card, parts = [];
+    card = el('div');
+    if (ex) parts.push(el('p', 'cap', 'Customer quote'), el('blockquote', '', `\u201c${ex.quote.length > 200 ? ex.quote.slice(0, 200).replace(/\s+\S*$/, '') + '\u2026' : ex.quote}\u201d`));
+    if (!CATCH.test(op[0])) parts.push(el('p', 'cap', 'Most common opinion in this topic'), el('p', '', op[0]));
+    const open = el('button', '', 'Read reviews'); open.onclick = () => dive(t); parts.push(open); card.append(...parts); lead.append(card);
+    lines.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', k === i); });
+    if (old) { const out = move(old, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-6px)' }], { duration: 170, easing: 'ease-in', fill: 'both' }); old.inert = true; if (out) out.onfinish = () => old.remove(); else old.remove(); }
+    parts.forEach((x, k) => move(x, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { delay: (old ? 130 : 0) + k * 40, duration: 560 }));
   };
   const dive = t => { S.topic = t; S.opinion = ''; S.more = false; S.text = find.value = ''; go(); shell.classList.add('deep'); followPill(); };
-  const lines = tops.map(([t, n], i) => { const b = el('button'), u = el('u'); b.append(el('span', '', label(t)), el('b', '', `${fmt(pct(n))}%`), u); u.style.transform = `scaleX(${n / tops[0][1]})`; move(u, [{ transform: 'scaleX(0)' }, { transform: `scaleX(${n / tops[0][1]})` }], { delay: 120 + i * 60, duration: 800 }); b.onpointerenter = b.onfocus = () => show(i); b.onclick = () => dive(t); return b; });
-  rank.append(...lines, el('p', '', 'A review can mention several topics, so the shares add up to more than 100%.')); show(0);
+  const lines = tops.map(([t, n], i) => { const b = el('button'), v = el('b'), num = el('span'); v.append(num, '%'); b.append(v, el('span', '', label(t))); count(num, pct(n)); b.onclick = () => show(i); return b; });
+  rank.append(...lines); show(0);
 } else shell.classList.add('deep');
 [ov, ...ov.children].forEach(n => n.addEventListener('wheel', e => { if (e.deltaY < 0 ? n.scrollTop > 0 : n.scrollTop + n.clientHeight < n.scrollHeight - 1) e.stopPropagation(); }, { passive: true }));
 new ResizeObserver(e => { ov.classList.toggle('narrow', e[0].contentRect.width < 720); app.classList.toggle('narrow', e[0].contentRect.width < 720); if (items.size) followPill(); }).observe(host);
