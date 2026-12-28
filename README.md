@@ -65,6 +65,11 @@ Use only feedback you have permission to send to your model provider. Review the
 
 The [reference outputs](outputs/reference/) cover an earlier 100-review sample. The full input count alone does not establish how many reviews the pipeline successfully analyzed. Check coverage before reporting results.
 
+## Limitations
+
+- **Opinion coverage.** In the full Uber run, 808 of 5,378 output rows (15.0%) carried the opinion label `Other`. These rows remain in `categorized_with_other.csv`. A review can contribute multiple rows, so this percentage describes output rows. The label alone does not tell us whether no opinion fit or an assignment failed validation.
+- **Progress tracking.** A progress bar can reach 100% for one batch round while validation or retries continue. Wait for the Sensemaking cell to finish successfully before starting sentiment analysis.
+
 ## Background
 
 I started this winter-break project after years of using business metrics to investigate customer behavior. I wanted a way to move from a pattern in the data to the customer experiences behind it.
