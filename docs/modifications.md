@@ -1,42 +1,39 @@
-# Modifications & Extensions
+# Modifications and extensions
 
-This document outlines the adjustments made to Google's open-source
-[Sensemaking framework](https://github.com/Jigsaw-Code/sensemaking-tools)
-to accommodate product and business use cases while preserving its
-core analytical methodology.
+[Project overview](../README.md) · [Run guide](run-guide.md) · [Upstream Sensemaking tools](https://github.com/Jigsaw-Code/sensemaking-tools)
 
-## Implemented Modifications
+## How a review moves through the notebook
 
-| Modification | Purpose | Files |
+A review can praise a driver and criticize a fare. Sensemaker discovers topics, assigns them to reviews, extracts supporting passages, and groups related opinions within topics. A separate Gemini pass labels sentiment for each aspect. The dashboard brings those labels back to the full review.
+
+## Changes by component
+
+| Change | Purpose | Implementation |
 | --- | --- | --- |
-| Vertex AI Integration | Enable Gemini access through Google Cloud while retaining the original API key authentication method. | `sensemaking_tools/src/models/genai_model.py` |
-| Customer Feedback Adaptation | Shift the analytical objectives from public opinion and consensus toward customer concerns, unmet needs, and opportunities for improvement. | `sensemaking_tools/src/default-additional-context.md` |
-| Customizable Business Context | Allow users to incorporate company-specific knowledge, product information, and analytical objectives directly from the notebook. | `utils/update_context.py`, `sensemaking_tools/src/default-additional-context.md`, `notebooks/conversation_analysis.ipynb` |
-| Notebook-Based Workflow | Simplify pipeline execution through a single notebook without requiring individual command-line instructions. | `notebooks/conversation_analysis.ipynb`, `utils/run_sensemaking.py` |
-| Interactive Progress Monitoring | Provide visual feedback during topic discovery, quote extraction, and opinion categorization. | `utils/run_sensemaking.py` |
-| Modular Environment Setup | Separate environment configuration and utility functions from the main analytical notebook. | `utils/setup.py`, `requirements.txt` |
-| Customer Feedback Preparation | Convert raw customer reviews into the input format required by Sensemaking. | `notebooks/data_preparation.ipynb` |
+| Uber data preparation | Fetch all pages, validate IDs and text, and keep the first instance of each exact review text. | [Preparation notebook](../notebooks/data_preparation.ipynb) |
+| Notebook setup | Load environment variables and project paths before configuring a run. | [Setup](../utils/setup.py), [analysis notebook](../notebooks/conversation_analysis.ipynb) |
+| Business context | Adapt the default instructions to customer feedback and replace the custom section on each run. | [Instructions](../sensemaking_tools/src/default-additional-context.md), [context helper](../utils/update_context.py) |
+| Vertex AI access | Support Google Cloud application credentials alongside Gemini API keys. | [Sensemaking client](../sensemaking_tools/src/models/genai_model.py), [sentiment client](../utils/sentiment_analysis.py) |
+| Execution and progress | Run the categorization CLI from Jupyter and display stage progress, pauses, and completion. | [Runner](../utils/run_sensemaking.py), [progress UI](../utils/progress_ui.py) |
+| Aspect sentiment | Classify each supporting passage using its topic, opinion, and full review. Cache completed batches for recovery. | [Sentiment analysis](../utils/sentiment_analysis.py) |
+| Interactive exploration | Search reviews, filter by topic and sentiment, inspect supporting text, and export a standalone HTML dashboard. | [Results view](../utils/results_view.py) |
 
-## Planned Extensions
+## Reading the results
 
-- [ ] Product and feature-level attribution
-- [ ] Embedding-based semantic validation
-- [ ] Quantification of customer concerns across products and features
-- [ ] Interactive report exploration
+| Field | Interpretation |
+| --- | --- |
+| `participant_id` | Identifier for a response. Do not assume it identifies a distinct customer. |
+| `survey_text` | Original feedback used to check the interpretation. |
+| `topic` | Broad subject. A response may discuss several. |
+| `opinion` | A more specific statement within a topic. The interface calls this a *subtopic*. |
+| `quote` | Extracted evidence. Verify wording against the source before quoting it verbatim. |
+| `sentiment` | Positive, Negative, Neutral, Mixed, or Unclear for the selected aspect. Mixed indicates conflicting views about the same aspect. |
 
-## Implementation Approach
+The sentiment cell reads `categorized_with_other.csv` and adds a sentiment column to produce `sentiment_results.csv`. Keep `Other` visible when assessing coverage. It indicates a catch-all assignment.
 
-Where possible, additional functionalities are implemented as
-standalone utility scripts to minimize changes to the original
-Sensemaking codebase and maintain transparency, modularity,
-and reproducibility.
+## Reference runs and scope
 
-## Original Framework
+- [Baseline](../outputs/reference/baseline_results.csv) contains categorization results for 100 reviews.
+- [Business context](../outputs/reference/business_context_results.csv) contains 100 reviews with aspect sentiment. Compare review IDs rather than aligning rows by position.
 
-The original topic discovery, quote extraction, opinion
-categorization, and autorater methodologies are developed by
-Google Jigsaw.
-
-This project adapts and extends these existing capabilities
-for product and business applications rather than introducing
-a new analytical methodology.
+The two exports illustrate the workflow. A change in the number of extracted passages alone cannot establish an improvement in quality. Product knowledge guides interpretation. The workflow does not assign structured product or feature IDs or apply a cosine similarity threshold. Human evaluation remains a separate step.
