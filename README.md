@@ -1,39 +1,76 @@
 # Conversation Pattern Discovery
 
-*Work in Progress*
+**Distilling Customer Perspectives to Inform Product and Business Decisions**
+
+[Explore the Uber Case Study](https://ghifariyadi.github.io/customer-voice/uber/) · [Analysis Notebook](notebooks/conversation_analysis.ipynb) · [Modifications & Extensions](docs/modifications.md)
 
 ## Overview
 
-**Unlocking New Growth Opportunities through a Broader and Deeper Understanding of Customer Aspirations: A Multi-Stage Approach to Pattern Discovery across Customer Conversations at Scale**
+Internal business metrics, from north star metrics to granular performance indicators, provide critical signals about how a product is performing. Understanding customer experiences alongside these metrics can help uncover why customers behave the way they do, where their expectations remain unmet, and where the product falls short.
 
-Internal business metrics, from north star metrics to granular performance indicators, provide critical signals about where growth opportunities lie. Contextualizing these signals with a deeper understanding of customer experiences can help uncover why customers behave the way they do, where their expectations remain unmet, and where the product falls short.
+This project aims to uncover recurring patterns in customer conversations through a multi-stage approach to topic discovery, incorporating business-specific knowledge and aspect-based sentiment analysis.
 
-This can help inform a range of business questions, such as:
+The resulting insights can inform a range of business decisions, including:
 
-- What prevents existing customers from transacting more frequently?
-- Why do customers choose competing products over ours?
-- Which customer concerns are concentrated within specific products, and how widespread are they within the available feedback?
+- **Product & Feature Development** — Discover unmet customer needs, feature requests, and recurring pain points.
+- **Pricing Strategy** — Understand concerns around affordability, perceived value, and pricing transparency.
+- **Operational Improvements** — Identify recurring service and process inefficiencies.
+- **Growth Opportunities** — Explore potential barriers to adoption, conversion, and repeat usage.
 
-This fun winter break project, inspired by the analytical needs I encountered during my years in the industry, aims to develop a deeper contextual understanding of customer behavior and experiences to identify areas for product improvement, unmet customer needs, and untapped growth opportunities through multi-stage pattern discovery across customer conversations at scale (customer complaints, social media discussions, product reviews, etc.).
+The project provides a reusable Jupyter notebook with an interactive dashboard, allowing users to explore recurring themes, quantify their prevalence within the available feedback, examine supporting customer statements, and conduct further exploratory analyses within the same environment.
 
-This project builds upon Google's impressive open-source Sensemaking framework, developed by Jigsaw. While the original framework focuses on understanding public opinion, I aim to extend its topic modeling and quote extraction logic with product-level attribution. This would allow businesses to identify recurring customer concerns across specific products and sub-products, quantify their relative magnitude within customer conversations, and better tailor product improvements accordingly.
+## Project Background
 
-## Project Background & Acknowledgments
+This winter-break project was inspired by analytical challenges I encountered during my years working in strategy and analytics in the technology industry.
 
-This project does not claim to introduce a novel methodology. It is driven by a practical need I encountered during my years in the tech industry: gaining deeper context around customer behavior from large volumes of unstructured feedback.
+It builds upon [Google Sensemaker](https://github.com/Jigsaw-Code/sensemaking-tools), an open-source tool developed by Jigsaw to understand public opinion.
 
-While working on a text analytics assignment during my graduate studies, I came across [Google Jigsaw's Sensemaking](https://github.com/Jigsaw-Code/sensemaking-tools) and became interested in adapting its multi-stage analytical approach to product and business use cases.
+I adapted its analytical workflow for business applications by incorporating customizable business context, integrating Google Cloud's Vertex AI, adding aspect-based sentiment analysis, and developing an interactive notebook experience.
 
-Feel free to explore the methodology, experiment with the workflow, and share any feedback or suggestions for improvement.
+The current implementation experiments with Gemini 3.5 Flash-Lite.
+
+## Methodology
+
+The analytical workflow consists of five main stages.
+
+| Stage | Description |
+|---|---|
+| Business Context Integration | Provide relevant business knowledge, product terminology, operational processes, and analytical objectives. |
+| Topic Discovery & Assignment | Discover recurring themes and assign relevant topics to individual responses. |
+| Quote Extraction | Extract supporting customer statements associated with each identified topic. |
+| Opinion Discovery & Assignment | Identify more specific perspectives within each topic and evaluate their alignment with supporting quotes using Sensemaker's built-in autorater. |
+| Aspect-Based Sentiment Analysis | Assess sentiment toward each identified aspect of the customer experience. |
+
+A single customer response can contribute to multiple topics and express different sentiments toward different aspects of an experience.
+
+For example:
+
+> The driver was incredibly helpful, but I was charged twice for the same trip.
+
+| Topic | Subtopic | Supporting Quote | Sentiment |
+|---|---|---|---|
+| Driver Experience | Driver helpfulness | The driver was incredibly helpful | Positive |
+| Payments & Billing | Duplicate charges | I was charged twice for the same trip | Negative |
+
+*Illustrative example.*
+
+For readability, the interactive dashboard presents Sensemaker's underlying opinions as subtopics.
+
+## Example Dataset
+
+The included case study uses publicly available [Uber reviews from Hugging Face](https://huggingface.co/datasets/argilla/uber-reviews).
+
+| Description | Count |
+|---|---:|
+| Original reviews | 2,347 |
+| Duplicate review texts removed | 9 |
+| Unique review texts | 2,338 |
+
+The dataset preparation workflow is available in [data_preparation.ipynb](notebooks/data_preparation.ipynb).
+
+The same analytical workflow can be adapted to other sources of customer feedback, including customer complaints, support conversations, product reviews, social media discussions, and open-ended survey responses.
 
 ## Getting Started
-
-### Prerequisites
-
-- Python
-- Git
-- Jupyter Notebook
-- Gemini API key
 
 ### 1. Clone the Repository
 
@@ -44,71 +81,186 @@ cd conversation-pattern-discovery
 
 ### 2. Set Up the Environment
 
-Create and activate a virtual environment.
+The project has been developed using Python 3.12 and Jupyter notebooks in VS Code.
 
 ```bash
-python -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-### 3. Install Dependencies
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-### 4. Configure Gemini Access
+### 3. Configure Gemini Access
 
 Choose one of the following authentication methods.
 
-#### Option A: Gemini API Key
+#### Option A — Google Cloud Vertex AI
 
-1. Obtain an API key from [Google AI Studio](https://aistudio.google.com/apikey).
-2. Create a `.env` file using the provided template:
+Use a Google Cloud project with billing enabled and access to Vertex AI.
 
-```bash
-cp .env.example .env
-```
-
-3. Add your API key to the `.env` file:
-
-```env
-GEMINI_API_KEY=your_api_key
-```
-
-#### Option B: Vertex AI
-
-Alternatively, use Vertex AI if you have an active Google Cloud billing account or eligible Google Cloud credits.
-
-Make sure the [Google Cloud CLI](https://cloud.google.com/sdk/docs/install) is installed.
-
-Authenticate your Google account:
+Install the [Google Cloud CLI](https://cloud.google.com/sdk/docs/install), then authenticate and enable the required API.
 
 ```bash
 gcloud auth application-default login
-```
-
-Enable the Vertex AI API:
-
-```bash
 gcloud services enable aiplatform.googleapis.com --project=YOUR_PROJECT_ID
-```
-
-Set the quota project:
-
-```bash
 gcloud auth application-default set-quota-project YOUR_PROJECT_ID
 ```
 
-Replace `YOUR_PROJECT_ID` with your Google Cloud project ID.
+Create a `.env` file in the repository root.
 
-Note: Vertex AI authentication has been tested successfully. Integration into the Sensemaking workflow is currently in progress.
+```env
+USE_VERTEX_AI=true
+GOOGLE_CLOUD_PROJECT=YOUR_PROJECT_ID
+GOOGLE_CLOUD_LOCATION=global
+```
 
-### 5. Run the Notebook
+#### Option B — Gemini API Key
 
-1. Open `notebooks/conversation_analysis.ipynb` in VS Code.
-2. Select the `.venv` environment as the notebook kernel.
-3. Set `MODEL_NAME` in the first code cell, and describe your business in the `BUSINESS_CONTEXT` cell.
-4. Select **Run All**.
+Obtain an API key from [Google AI Studio](https://aistudio.google.com/apikey).
 
-A live progress view appears below the *Run Sensemaking* cell. When the run finishes, it lists the main topics and opinions. The full results are saved in `outputs/`.
+Create a `.env` file in the repository root.
+
+```env
+USE_VERTEX_AI=false
+GEMINI_API_KEY=YOUR_API_KEY
+```
+
+Keep credentials out of version control. Model usage may incur charges.
+
+### 4. Prepare Your Dataset
+
+Place your CSV file in the `data/` directory with the following columns.
+
+| Column | Description |
+|---|---|
+| `participant_id` | Unique identifier for each response. |
+| `survey_text` | Original customer feedback to be analyzed. |
+
+Each row should represent one response.
+
+### 5. Configure the Notebook
+
+Open [conversation_analysis.ipynb](notebooks/conversation_analysis.ipynb) and select `.venv` as the notebook kernel.
+
+Set the following variables in the first configuration cell.
+
+```python
+%run ../utils/setup.py
+
+PROJECT_NAME = "uber"
+INPUT_FILE = ROOT / "data/uber_reviews_full.csv"
+MODEL_NAME = "gemini-3.5-flash-lite"
+
+OUTPUT_DIR = ROOT / "outputs" / PROJECT_NAME
+```
+
+Customize the `BUSINESS_CONTEXT` cell to reflect your analytical needs.
+
+```python
+BUSINESS_CONTEXT = """
+## Business Overview
+Describe the business model and relevant marketplace participants.
+
+## Product & Feature Knowledge
+Describe relevant products, features, and terminology.
+
+## Business-Specific Knowledge
+Describe relevant operational processes, pricing mechanisms,
+policies, and other contextual distinctions.
+
+## Analytical Objectives
+Describe the customer experiences and business questions
+you would like to explore.
+"""
+
+update_context(CONTEXT_FILE, BUSINESS_CONTEXT)
+```
+
+Business context helps the model interpret feedback while allowing topics to emerge from the underlying customer statements.
+
+### 6. Run the Analysis
+
+Select **Run All** or execute the notebook sections sequentially.
+
+1. Environment & Configuration
+2. Load Customer Feedback
+3. Run Sensemaking
+4. Sentiment Analysis
+5. Explore Sensemaking Outputs
+
+For a new dataset, consider running a small sample first to assess output quality, processing time, and API usage.
+
+## Exploring the Results
+
+The interactive dashboard allows users to:
+
+- Explore topic and subtopic distributions.
+- Compare sentiment across customer experiences.
+- Filter results by topic, subtopic, and sentiment.
+- Examine supporting quotes and original customer responses.
+- Investigate specific findings through additional Python analyses.
+
+Generated results are stored in `outputs/<PROJECT_NAME>/`.
+
+| File | Description |
+|---|---|
+| `categorized_with_other.csv` | Categorization results, including fallback categories. |
+| `categorized_without_other.csv` | Categorization results excluding fallback categories. |
+| `sentiment_results.csv` | Categorization results enriched with sentiment labels. |
+| `run_health.json` | Pipeline execution and diagnostic information. |
+| `.checkpoints/` | Intermediate results used to resume supported processing stages. |
+| `.logs/` | Execution logs and debugging information. |
+
+### Explore Existing Results Without API Calls
+
+To explore previously generated sentiment results, run the following in a notebook cell.
+
+```python
+%run ../utils/setup.py
+
+from utils.results_view import show_results
+
+results = pd.read_csv(
+    ROOT / "outputs/reference/business_context_results.csv"
+)
+
+show_results(results)
+```
+
+The included reference results use an earlier 100-review sample.
+
+## Reproducibility
+
+The notebook centralizes the main analysis settings so users can adapt the workflow to different datasets and business applications without modifying the underlying Python modules.
+
+To reproduce or compare analyses, retain the following information:
+
+- Input dataset and preprocessing steps.
+- Business context.
+- Model name and configuration.
+- Repository version and dependencies.
+- Generated outputs and execution logs.
+
+Use a separate project name and output directory when changing datasets, models, or business context to avoid reusing incompatible checkpoints.
+
+As the workflow relies on generative models, repeated runs may produce variations in discovered topics, opinion assignments, and sentiment classifications.
+
+## Limitations
+
+- **Representativeness.** Findings reflect the available customer feedback and may not represent the broader customer population.
+- **Model Reliability.** Topic assignments, extracted quotes, and sentiment classifications may contain errors despite automated evaluation. Human review remains important.
+- **Business Context Sensitivity.** Incomplete, inaccurate, or overly prescriptive business knowledge may influence the resulting classifications.
+- **Overlapping Topics.** A single response can contribute to multiple topics. Topic percentages may therefore exceed 100% when combined.
+- **Product Attribution.** Business context supports contextual interpretation, but the current workflow does not provide structured product- or feature-level attribution.
+- **Processing Time.** Larger datasets, API rate limits, automated evaluation, and retry cycles can substantially increase execution time and model usage.
+- **Progress Tracking.** Progress indicators reflect individual processing stages. Additional validation and retry cycles may continue after the progress bar reaches 100%.
+- **Causal Interpretation.** Recurring customer concerns can inform hypotheses and further investigation. Establishing causal relationships requires additional evidence.
+
+## Acknowledgments
+
+This project builds upon the work of the Jigsaw team and their open-source contributions to understanding public opinion through large language models.
+
+- [Google Sensemaker — Original Repository](https://github.com/Jigsaw-Code/sensemaking-tools)
+- [Google Cloud Vertex AI](https://cloud.google.com/vertex-ai)
+- [Uber Reviews — Argilla](https://huggingface.co/datasets/argilla/uber-reviews)
+
+For details on the modifications and extensions introduced in this project, see [Modifications & Extensions](docs/modifications.md).

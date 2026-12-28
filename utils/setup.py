@@ -10,10 +10,6 @@ sys.path.insert(0, str(ROOT))
 # API credentials
 load_dotenv(ROOT / ".env", override=True)
 
-# Input and output
-INPUT_FILE = ROOT / "data/uber_reviews_full.csv"
-OUTPUT_DIR = ROOT / "outputs/uber"
-
 # Sensemaking
 SM_DIR = ROOT / "sensemaking_tools"
 CONTEXT_FILE = SM_DIR / "src/default-additional-context.md"
