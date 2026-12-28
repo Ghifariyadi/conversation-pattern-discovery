@@ -3,10 +3,15 @@ import hashlib
 import json
 import os
 import time
+import warnings
+from contextlib import nullcontext
 from pathlib import Path
 
 import pandas as pd
 
+from utils.progress_ui import ProgressUI, Stage
+
+STAGES = (Stage("sentiment", "Sentiment", "Reading the sentiment"),)
 LABELS = ["Positive", "Neutral", "Negative", "Mixed", "Unclear"]
 PROMPT = """Classify the review author's stance toward each requested aspect.
 Each record is independent. Return exactly one id and sentiment per record.
@@ -40,6 +45,9 @@ SCHEMA = {
 def _client():
     from google import genai
 
+    # Google repeats its quota project reminder on every run. The README covers it.
+    warnings.filterwarnings("ignore", message="Your application has authenticated using end user credentials")
+
     vertex = os.getenv("USE_VERTEX_AI", os.getenv("GOOGLE_GENAI_USE_VERTEXAI", "false"))
     if vertex.strip().lower() in {"true", "1", "yes"}:
         project = os.getenv("GOOGLE_CLOUD_PROJECT")
@@ -53,7 +61,7 @@ def _client():
     return genai.Client(vertexai=False, api_key=key)
 
 
-def _classify(client, model, records):
+def _classify(client, model, records, ui=None):
     expected = {row["id"] for row in records}
     for attempt in range(3):
         try:
@@ -69,7 +77,10 @@ def _classify(client, model, records):
         except Exception as exc:
             if getattr(exc, "code", None) not in (429, 500, 502, 503, 504) or attempt == 2:
                 raise
-            time.sleep(2 ** (attempt + 1))
+            wait = 2 ** (attempt + 1)
+            if ui:
+                ui.status("retrying", resume_in=wait)
+            time.sleep(wait)
             continue
         try:
             items = json.loads(response.text or "")
@@ -116,27 +127,35 @@ def analyze_sentiment(results, model_name, *, output_dir=None, batch_size=10,
 
     jobs = list(pending)
     steps = range(0, len(jobs), batch_size)
-    if progress and jobs:
-        from tqdm import tqdm
-        steps = tqdm(steps, desc="Gemini sentiment", unit="batch")
+    reviews = results["participant_id"].nunique() if "participant_id" in results else data["survey_text"].nunique()
+    ui = ProgressUI(STAGES, total_reviews=reviews) if progress else None
 
-    own_client = client is None and bool(jobs)
-    if own_client:
-        client = _client()
-    try:
-        for start in steps:
-            batch = jobs[start:start + batch_size]
-            records = [dict(id=i, **pending[key]) for i, key in enumerate(batch)]
-            labels = _classify(client, model_name, records)
-            for i, key in enumerate(batch):
-                cache[key] = labels[i]
-            if folder is not None:
-                tmp = path.with_suffix(".tmp")
-                tmp.write_text(json.dumps(cache), encoding="utf-8")
-                tmp.replace(path)
-    finally:
+    with ui or nullcontext():
+        if ui:
+            ui.stage_started("sentiment", total=len(steps))
+        own_client = client is None and bool(jobs)
         if own_client:
-            client.close()
+            client = _client()
+        try:
+            for done, start in enumerate(steps, 1):
+                batch = jobs[start:start + batch_size]
+                records = [dict(id=i, **pending[key]) for i, key in enumerate(batch)]
+                labels = _classify(client, model_name, records, ui)
+                for i, key in enumerate(batch):
+                    cache[key] = labels[i]
+                if folder is not None:
+                    tmp = path.with_suffix(".tmp")
+                    tmp.write_text(json.dumps(cache), encoding="utf-8")
+                    tmp.replace(path)
+                if ui:
+                    ui.progress(done)
+        finally:
+            if own_client:
+                client.close()
+        if ui:
+            sentiments = pd.Series([cache[k] for k in keys], dtype=str)
+            note = f"{len(keys):,} quotes from {reviews:,} reviews" + ("" if jobs else ", loaded from saved results")
+            ui.complete("Sentiment complete", note, sentiments.value_counts().to_dict())
 
     out = results.copy()
     out["sentiment"] = [cache[k] for k in keys]
