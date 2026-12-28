@@ -421,28 +421,29 @@ As the workflow relies on generative models, repeated runs may produce variation
 
 ## Limitations
 
-- **Representativeness.** Findings reflect the available customer feedback and may not represent the broader customer population.
+## Limitations
 
-- **Historical Context.** The Uber case study uses reviews collected between 2013 and 2019. Findings may reflect historical products, policies, and customer experiences that have since changed.
+### 1. Data Representativeness
 
-- **Model Reliability.** Topic assignments, extracted quotes, and sentiment classifications may contain errors despite automated evaluation. Human review remains important.
+Findings reflect the available customer feedback and may not represent the broader customer population. The Uber case study uses reviews collected between 2013 and 2019, which may reflect historical products, policies, and customer experiences.
 
-- **Business Context Sensitivity.** Incomplete, inaccurate, or overly prescriptive business knowledge may influence the resulting classifications.
+### 2. Model Reliability & Validation
 
-- **Overlapping Topics.** A single response can contribute to multiple topics. Topic percentages may therefore exceed 100% when combined.
+Model-generated classifications and extracted quotes may contain inaccuracies, omissions, or minor edits. Results are also sensitive to the supplied business context. While Sensemaker incorporates automated evaluation, the outputs have not been systematically validated against human annotations.
 
-- **Subtopic Coverage.** In the Uber case study, 808 of 5,378 topic mentions (15.02%) were classified as `Other` at the subtopic level. Of these, 425 reached the automated evaluation retry limit, 365 were assigned `Other` by the model, and 18 had no available subtopic candidates. These records are retained to preserve analytical coverage.
+In the Uber case study, 808 of 5,378 topic mentions (15.02%) were classified as `Other` at the subtopic level. These records are retained to preserve analytical coverage.
 
-- **Quote Fidelity.** Extracted quotes may contain model-generated clarifications, grammatical adjustments, or omitted passages. Users should consult the original customer responses when interpreting individual statements or reproducing quotations.
+### 3. Analytical Scope & Interpretation
 
-- **Product Attribution.** Business context supports contextual interpretation, but the current workflow does not provide structured product- or feature-level attribution.
+Individual reviews may contribute to multiple topics and express different sentiments toward different aspects of an experience. Topic percentages may therefore exceed 100% when combined.
 
-- **Processing Time.** Larger datasets, API rate limits, automated evaluation, and retry cycles can substantially increase execution time and model usage.
+The current workflow does not provide structured product- or feature-level attribution. Findings can inform hypotheses and further investigation, while causal conclusions require additional evidence.
 
-- **Progress Tracking.** Progress indicators reflect individual processing stages. Additional validation and retry cycles may continue after the progress bar reaches 100%, making completion time difficult to estimate.
+### 4. Technical & Operational Constraints
 
-- **Causal Interpretation.** Recurring customer concerns can inform hypotheses and further investigation. Establishing causal relationships requires additional evidence.
+Processing time and API usage depend on dataset size, model availability, automated evaluation, and retry cycles. Progress indicators may reach 100% before validation and retries are complete.
 
+The current implementation uses a shared business context file, provides limited automated input validation, and displays up to 300 matching quotes in the desktop notebook's quote list. Complete analytical results remain available through the underlying DataFrame and exported CSV files.
 ## Potential Future Extensions
 
 - Human evaluation of topic assignments, supporting quotes, and sentiment classifications.
