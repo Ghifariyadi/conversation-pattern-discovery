@@ -11,8 +11,8 @@ sys.path.insert(0, str(ROOT))
 load_dotenv(ROOT / ".env", override=True)
 
 # Input and output
-INPUT_FILE = ROOT / "data/example_reviews.csv"
-OUTPUT_DIR = ROOT / "outputs/business_context"
+INPUT_FILE = ROOT / "data/uber_reviews_full.csv"
+OUTPUT_DIR = ROOT / "outputs/uber"
 
 # Sensemaking
 SM_DIR = ROOT / "sensemaking_tools"

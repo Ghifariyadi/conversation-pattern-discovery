@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Generated analysis files
+outputs/uber/.checkpoints/
+outputs/uber/.logs/
+outputs/uber/.sentiment_cache.json
