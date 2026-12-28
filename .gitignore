@@ -222,7 +222,83 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Generated analysis files
-outputs/uber/.checkpoints/
-outputs/uber/.logs/
-outputs/uber/.sentiment_cache.json
+# ==========================================
+# Environment variables and secrets
+# ==========================================
+
+.env
+.env.*
+!.env.example
+.envrc
+.envrc.*
+
+# ==========================================
+# Google Cloud and API credentials
+# ==========================================
+
+.gcloud/
+.config/gcloud/
+application_default_credentials.json
+*service*account*.json
+*service*key*.json
+client_secret*.json
+*credentials*.json
+credentials/
+secrets/
+.secrets/
+*.pem
+*.p12
+*.pfx
+*.key
+
+# ==========================================
+# Logs and runtime diagnostics
+# ==========================================
+
+*.log
+*.log.*
+.logs/
+logs/
+*.trace
+*.out
+*.err
+
+# ==========================================
+# Checkpoints and model caches
+# ==========================================
+
+.checkpoints/
+.sentiment_cache*
+.cache/
+*.pkl
+*.pickle
+
+# ==========================================
+# Private datasets
+# ==========================================
+
+/data/*
+!/data/.gitkeep
+!/data/example_reviews.csv
+!/data/uber_reviews_full.csv
+
+# ==========================================
+# Generated analysis outputs
+# ==========================================
+
+/outputs/*
+!/outputs/.gitkeep
+!/outputs/uber/
+!/outputs/reference/
+
+# ==========================================
+# Local development
+# ==========================================
+
+.vscode/
+.idea/
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
+*.tmp
+*.bak
