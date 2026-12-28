@@ -1,114 +1,72 @@
 # Conversation Pattern Discovery
 
-*Work in Progress*
+**Distilling customer perspectives to inform product and business decisions**
 
-## Overview
+A rider can praise a driver and question the fare in the same review. A single rating hides that distinction. This reusable Jupyter notebook groups customer feedback by topic, identifies the specific opinions within each topic, and lets you trace each finding back to the original review.
 
-**Unlocking New Growth Opportunities through a Broader and Deeper Understanding of Customer Aspirations: A Multi-Stage Approach to Pattern Discovery across Customer Conversations at Scale**
+[Explore the Uber case study](https://ghifariyadi.github.io/customer-voice/uber/) · [Open the notebook](notebooks/conversation_analysis.ipynb) · [See what changed from Sensemaker](docs/modifications.md)
 
-Internal business metrics, from north star metrics to granular performance indicators, provide critical signals about where growth opportunities lie. Contextualizing these signals with a deeper understanding of customer experiences can help uncover why customers behave the way they do, where their expectations remain unmet, and where the product falls short.
+## What you can explore
 
-This can help inform a range of business questions, such as:
+- Which issues come up most often in the feedback?
+- When people mention pricing, are they discussing surge pricing, unexpected fees, or value for money?
+- What did customers actually say, and how did they feel about each aspect?
 
-- What prevents existing customers from transacting more frequently?
-- Why do customers choose competing products over ours?
-- Which customer concerns are concentrated within specific products, and how widespread are they within the available feedback?
-
-This fun winter break project, inspired by the analytical needs I encountered during my years in the industry, aims to develop a deeper contextual understanding of customer behavior and experiences to identify areas for product improvement, unmet customer needs, and untapped growth opportunities through multi-stage pattern discovery across customer conversations at scale (customer complaints, social media discussions, product reviews, etc.).
-
-This project builds upon Google's impressive open-source Sensemaking framework, developed by Jigsaw. While the original framework focuses on understanding public opinion, I aim to extend its topic modeling and quote extraction logic with product-level attribution. This would allow businesses to identify recurring customer concerns across specific products and sub-products, quantify their relative magnitude within customer conversations, and better tailor product improvements accordingly.
-
-## Project Background & Acknowledgments
-
-This project does not claim to introduce a novel methodology. It is driven by a practical need I encountered during my years in the tech industry: gaining deeper context around customer behavior from large volumes of unstructured feedback.
-
-While working on a text analytics assignment during my graduate studies, I came across [Google Jigsaw's Sensemaking](https://github.com/Jigsaw-Code/sensemaking-tools) and became interested in adapting its multi-stage analytical approach to product and business use cases.
-
-Feel free to explore the methodology, experiment with the workflow, and share any feedback or suggestions for improvement.
+The dashboard lets you filter by topic, subtopic, and sentiment, then open a supporting passage in the full review. Counts describe the feedback you collected. One review can contribute to several topics.
 
 ## Getting Started
 
-### Prerequisites
-
-- Python
-- Git
-- Jupyter Notebook
-- Gemini API key
-
-### 1. Clone the Repository
+The [web case study](https://ghifariyadi.github.io/customer-voice/uber/) requires no installation. For local exploration or a new analysis, run these commands in a macOS or Linux terminal with Git and Python 3.12 available.
 
 ```bash
 git clone https://github.com/Ghifariyadi/conversation-pattern-discovery.git
 cd conversation-pattern-discovery
-```
-
-### 2. Set Up the Environment
-
-Create and activate a virtual environment.
-
-```bash
-python -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
-```
-
-### 3. Install Dependencies
-
-```bash
 python -m pip install -r requirements.txt
 ```
 
-### 4. Configure Gemini Access
+Open [conversation_analysis.ipynb](notebooks/conversation_analysis.ipynb) in VS Code with the Jupyter extension. Select the repository’s `.venv` kernel and use the `notebooks/` directory as the working directory.
 
-Choose one of the following authentication methods.
+### Explore saved results without an API key
 
-#### Option A: Gemini API Key
+Run only the following snippet in a new notebook cell. It opens the saved 100-review example locally. **Run All** also executes paid model calls.
 
-1. Obtain an API key from [Google AI Studio](https://aistudio.google.com/apikey).
-2. Create a `.env` file using the provided template:
+```python
+%run ../utils/setup.py
+from utils.results_view import show_results
 
-```bash
-cp .env.example .env
+results = pd.read_csv(ROOT / "outputs/reference/business_context_results.csv")
+show_results(results)
 ```
 
-3. Add your API key to the `.env` file:
+### Analyze your own feedback
 
-```env
-GEMINI_API_KEY=your_api_key
+1. [Configure Gemini access](docs/run-guide.md#authentication) through Vertex AI or a Gemini API key. Model calls can incur charges.
+2. Put a CSV in `data/` with one row per response. Give each response a unique `participant_id` and put its original text in `survey_text`.
+3. Replace the first code cell with the example below. Change the filename and project name for your dataset. Use a fresh output folder when changing inputs, context, or model.
+4. Replace the Uber example in `BUSINESS_CONTEXT` with your business description, product terminology, and analytical questions. Keep the `update_context` call. The `!code` line only opens the generated Markdown in VS Code and can be omitted.
+5. Run **Load Customer Feedback** and check the row count before running **Run Sensemaking**, **Sentiment Analysis**, and **Explore Sensemaking Outputs** in order.
+
+```python
+%run ../utils/setup.py
+
+PROJECT_NAME = "uber"
+INPUT_FILE = ROOT / "data/uber_reviews_full.csv"
+MODEL_NAME = "gemini-3.5-flash-lite"
+OUTPUT_DIR = ROOT / "outputs" / PROJECT_NAME
 ```
 
-#### Option B: Vertex AI
+Use only feedback you have permission to send to your model provider. Review the [run guide](docs/run-guide.md) for privacy, checkpoint recovery, coverage checks, and dashboard export.
 
-Alternatively, use Vertex AI if you have an active Google Cloud billing account or eligible Google Cloud credits.
+## Uber example
 
-Make sure the [Google Cloud CLI](https://cloud.google.com/sdk/docs/install) is installed.
+[Data preparation](notebooks/data_preparation.ipynb) downloads the [Argilla Uber reviews](https://huggingface.co/datasets/argilla/uber-reviews) in pages of 100 and removes exact duplicate review texts. The checked-in [CSV](data/uber_reviews_full.csv) contains **2,338 reviews** from 2,347 source rows. Skip the download if you want to use that snapshot.
 
-Authenticate your Google account:
+The [reference outputs](outputs/reference/) cover an earlier 100-review sample. The full input count alone does not establish how many reviews the pipeline successfully analyzed. Check coverage before reporting results.
 
-```bash
-gcloud auth application-default login
-```
+## Background
 
-Enable the Vertex AI API:
+I started this winter-break project after years of using business metrics to investigate customer behavior. I wanted a way to move from a pattern in the data to the customer experiences behind it.
 
-```bash
-gcloud services enable aiplatform.googleapis.com --project=YOUR_PROJECT_ID
-```
-
-Set the quota project:
-
-```bash
-gcloud auth application-default set-quota-project YOUR_PROJECT_ID
-```
-
-Replace `YOUR_PROJECT_ID` with your Google Cloud project ID.
-
-Note: Vertex AI authentication has been tested successfully. Integration into the Sensemaking workflow is currently in progress.
-
-### 5. Run the Notebook
-
-1. Open `notebooks/conversation_analysis.ipynb` in VS Code.
-2. Select the `.venv` environment as the notebook kernel.
-3. Set `MODEL_NAME` in the first code cell, and describe your business in the `BUSINESS_CONTEXT` cell.
-4. Select **Run All**.
-
-A live progress view appears below the *Run Sensemaking* cell. When the run finishes, it lists the main topics and opinions. The full results are saved in `outputs/`.
+The notebook builds on [Google Sensemaker, developed by Jigsaw](https://github.com/Jigsaw-Code/sensemaking-tools). It adapts the workflow for customer feedback with customizable business context, Vertex AI support, aspect-based sentiment analysis, and an interactive dashboard. The notebook format lets analysts explore follow-up questions in Python alongside the original evidence.
